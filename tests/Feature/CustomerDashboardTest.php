@@ -50,7 +50,15 @@ class CustomerDashboardTest extends TestCase
             ->assertSee(route('customer.bulk'))
             ->assertSee('Pro');
 
-        $this->actingAs($customer)->get(route('customer.langganan'))->assertOk()->assertSee('Pro');
+        $this->actingAs($customer)->get(route('customer.langganan'))
+            ->assertOk()
+            ->assertSee('Pro')
+            ->assertSee('assets/image.png')
+            ->assertSee('TOKO ADIT, Konter')
+            ->assertSee('ID1026656061003')
+            ->assertSee('901504350670')
+            ->assertSee('083829566128')
+            ->assertSee('Aditya Novirman');
         $this->actingAs($customer)->get(route('customer.templates'))->assertOk();
         $this->actingAs($customer)->get(route('customer.riwayat'))->assertOk();
         $this->actingAs($customer)->get(route('customer.sertifikat'))->assertOk();
@@ -71,12 +79,13 @@ class CustomerDashboardTest extends TestCase
             'is_active'       => true,
         ]);
 
-        // 1. Customer kirim pesanan transfer bank beserta bukti transfer
+        // 1. Customer kirim pesanan QRIS beserta bukti transfer
         $proof = UploadedFile::fake()->image('bukti.jpg', 400, 300);
         $this->actingAs($customer)
             ->post(route('customer.langganan.order'), [
                 'subscription_plan_id' => $plan->id,
-                'payment_note'         => 'Transfer BCA a.n. Pelanggan',
+                'payment_method'       => 'qris',
+                'payment_note'         => 'Bayar QRIS TOKO ADIT a.n. Pelanggan',
                 'payment_proof'        => $proof,
             ])
             ->assertRedirect(route('customer.langganan'));
@@ -105,6 +114,7 @@ class CustomerDashboardTest extends TestCase
         $this->actingAs($customer)
             ->post(route('customer.langganan.order'), [
                 'subscription_plan_id' => $plan->id,
+                'payment_method'       => 'seabank',
             ])
             ->assertRedirect();
 
@@ -120,6 +130,7 @@ class CustomerDashboardTest extends TestCase
         $this->actingAs($customer)
             ->post(route('customer.langganan.order'), [
                 'subscription_plan_id' => $plan->id,
+                'payment_method'       => 'dana',
             ])
             ->assertRedirect();
 
@@ -135,6 +146,7 @@ class CustomerDashboardTest extends TestCase
         $this->actingAs($customer)
             ->post(route('customer.langganan.order'), [
                 'subscription_plan_id' => $plan->id,
+                'payment_method'       => 'qris',
             ])
             ->assertRedirect();
 

@@ -1139,7 +1139,7 @@
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
                     </button>
                     <div class="faq-body">
-                        Pilih paket di menu Langganan pada dashboard pelanggan, lakukan transfer bank, lalu kirim konfirmasi beserta bukti transfer agar Admin dapat langsung mengaktifkan atau memperpanjang paket Anda.
+                        Pilih paket di menu Langganan pada dashboard pelanggan, bayar melalui QRIS (<strong>TOKO ADIT, Konter</strong>), SeaBank (<code>901504350670</code>), atau DANA (<code>083829566128</code>) a.n. Aditya Novirman, lalu kirim konfirmasi beserta bukti pembayaran agar Admin dapat langsung mengaktifkan atau memperpanjang paket Anda.
                     </div>
                 </div>
             </div>

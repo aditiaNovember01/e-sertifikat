@@ -52,11 +52,14 @@ class LanggananController extends Controller
     {
         $validated = $request->validate([
             'subscription_plan_id' => ['required', 'exists:subscription_plans,id'],
+            'payment_method'       => ['required', 'in:qris,seabank,dana,transfer_bank'],
             'payment_note'         => ['nullable', 'string', 'max:255'],
             'payment_proof'        => ['nullable', 'file', 'mimes:png,jpg,jpeg', 'max:5120'],
         ], [
             'subscription_plan_id.required' => 'Pilih paket langganan terlebih dahulu.',
             'subscription_plan_id.exists'   => 'Paket langganan tidak ditemukan.',
+            'payment_method.required'       => 'Pilih metode pembayaran terlebih dahulu.',
+            'payment_method.in'             => 'Metode pembayaran tidak valid.',
             'payment_note.max'              => 'Catatan pembayaran maksimal 255 karakter.',
             'payment_proof.mimes'           => 'Bukti transfer harus berupa file PNG atau JPG.',
             'payment_proof.max'             => 'Ukuran bukti transfer maksimal 5 MB.',
@@ -95,7 +98,7 @@ class LanggananController extends Controller
             'subscription_plan_id' => $plan->id,
             'amount'               => $plan->price,
             'status'               => 'pending',
-            'payment_method'       => 'transfer_bank',
+            'payment_method'       => $validated['payment_method'] ?? 'qris',
             'payment_note'         => filled($validated['payment_note'] ?? null) ? trim($validated['payment_note']) : null,
             'payment_proof_path'   => $proofPath,
         ]);

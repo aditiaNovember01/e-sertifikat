@@ -77,7 +77,15 @@
                             <div style="font-size:11px;color:var(--muted);">{{ $order->plan->duration_days }} hari · {{ number_format($order->plan->quota_per_month) }} kuota</div>
                         </td>
                         <td style="font-weight:700;">Rp{{ number_format($order->amount, 0, ',', '.') }}</td>
-                        <td style="font-size:12px;color:var(--muted);max-width:200px;">
+                        <td style="font-size:12px;color:var(--muted);max-width:220px;">
+                            <div style="font-weight:600;color:var(--navy);text-transform:uppercase;font-size:11px;margin-bottom:2px;">
+                                {{ match($order->payment_method) {
+                                    'qris' => 'QRIS (TOKO ADIT, Konter)',
+                                    'dana' => 'DANA (083829566128)',
+                                    'seabank' => 'SeaBank (901504350670)',
+                                    default => 'Transfer Bank'
+                                } }}
+                            </div>
                             @if($order->payment_note)
                                 <div>{{ $order->payment_note }}</div>
                             @endif
